@@ -27,7 +27,7 @@ sidebar:
 
 (위 서론이 너무 길었네요... 단도직입적으로 들어가겠습니다!! :smiley:)
 ### 0. What is Meta Learning?
-Meta Learning을 설명할 때, 많은 사람들이 "Learn to Learn"이라고 설명하는데, 쉽게 얘기하면 인간이 학습하는 방법이라고 생각하시면 됩니다. 인간은 살아가면서 다양한 경험을 쌓고, 이를 바탕으로 새로운 지식을 습득합니다. 이때, <mark style='background-color: #dcffe4'>인간은 기존에 알고 있던 지식과 새로운 경험을 결합하여 새로운 지식을 습득</mark>합니다. 꼭 A to Z까지 다 알려주지 않더라도 기존에 가지고 있던 지식들을 통해 유추할 수 있다는 것이죠.(물론 아예 새로운 것은 예외) 예를 들어, 처음에는 사과와 강아지를 구분하지 못하더라도, 몇 번의 경험을 통해 사과와 강아지의 특징을 파악하고, 이를 바탕으로 새로운 사과나 강아지를 구분할 수 있게 됩니다. 그리고 나중에는 강아지랑 비슷한 동물, 또는 사과와 비슷한 과일을 보더라도 구분할 수 있게 되죠. 이렇듯 인간은 '경험'을 통해 학습하는 능력을 가지고 있으며, <mark style='background-color: #dcffe4'>Meta Learning은 이러한 인간의 학습 능력을 모방하여 deep learning 학습 방법에 적용한 것</mark>입니다.
+**`Meta Learning`**을 설명할 때, 많은 사람들이 "**`Learn to Learn`**"이라고 설명하는데, 쉽게 얘기하면 인간이 학습하는 방법이라고 생각하시면 됩니다. 인간은 살아가면서 다양한 경험을 쌓고, 이를 바탕으로 새로운 지식을 습득합니다. 이때, **인간은 기존에 알고 있던 지식과 새로운 경험을 결합하여 새로운 지식을 습득**합니다. 꼭 A to Z까지 다 알려주지 않더라도 기존에 가지고 있던 지식들을 통해 유추할 수 있다는 것이죠.(*물론 아예 새로운 것은 예외*) 예를 들어, 처음에는 사과와 강아지를 구분하지 못하더라도, 몇 번의 경험을 통해 사과와 강아지의 특징을 파악하고, 이를 바탕으로 새로운 사과나 강아지를 구분할 수 있게 됩니다. 그리고 나중에는 강아지랑 비슷한 동물, 또는 사과와 비슷한 과일을 보더라도 구분할 수 있게 되죠. 이렇듯 인간은 '경험'을 통해 학습하는 능력을 가지고 있으며, **Meta Learning은 이러한 인간의 학습 능력을 모방하여 deep learning 학습 방법에 적용한 것**입니다.
 
 ### 1. Few-Shot Learning
 그렇다면 이 process를 한번 AI model 학습 방법에 적용해봅시다. 
@@ -44,7 +44,7 @@ Meta Learning을 설명할 때, 많은 사람들이 "Learn to Learn"이라고 �
 
 
 
-Few-shot learning을 간단하게 표현하면 a few data만 보고 학습하는 것입니다. 즉, 매 epoch마다  a few data만 보여주면서 학습을 시키는 방법입니다. 여기서 헷갈리시면 안되는게 a few data로만 학습을 하는 것이 아니라 전체 data 중 a few data만 추출해서 학습을 진행하는 것입니다. 그렇기에 setting 방법도 conventional deep learning 방법과는 조금 상이합니다. Few-Shot setting을 이해하기 위해서는 $N$-ways $K$-shots, 또 Support Set($S$) 과 Query Set($Q$)의 개념을 알아야합니다. 
+Few-shot learning을 간단하게 표현하면 **a few data만 보고 학습하는 것**입니다. 즉, 매 epoch마다  a few data만 보여주면서 학습을 시키는 방법입니다. 여기서 헷갈리시면 안되는게 *a few data로만 학습을 하는 것이 아니라* **전체 data 중 a few data만 추출해서 학습을 진행하는 것**입니다. 그렇기에 setting 방법도 conventional deep learning 방법과는 조금 상이합니다. Few-Shot setting을 이해하기 위해서는 $N$-ways $K$-shots, 또 **`Support Set`**($S$) 과 **`Query Set`**($Q$)의 개념을 알아야합니다. 
 
 #### 1.1 $N$-Ways $K$-Shots
 
@@ -60,7 +60,7 @@ Few-shot learning을 간단하게 표현하면 a few data만 보고 학습하는
 
 #### 1.2 Support Set ($S$) and Query Set ($Q$)
 
-우선 설명하기 앞서, $S$ 와 $Q$는 한 묶음으로 생각하셔야 합니다. AI community에서는 이 묶음을 <b>episode</b> 또는 <b>task</b>라고 표현합니다. 더 나아가서 few-shot learning을 때론 <b>episodic learning</b>이라고 표현하기도 합니다. 학습할 때 매 epoch마다 batch size만큼의 episode/task를 뽑습니다.
+우선 설명하기 앞서, $S$ 와 $Q$는 한 묶음으로 생각하셔야 합니다. AI community에서는 이 묶음을 **`episode`** 또는 **`task`**라고 표현합니다. 더 나아가서 few-shot learning을 때론 **`episodic learning`**이라고 표현하기도 합니다. 학습할 때 매 epoch마다 batch size만큼의 episode/task를 뽑습니다.
 
 여기서 $S$는 method를 따라서 학습에 직접적으로 참여하는 data들이고 $Q$는 학습 후 얼마나 잘 학습 됐는지 evaluate할 때 사용하는 data들입니다. 아마 few-shot learning을 처음 접하시는 분들은 이 setting이 조금 헷갈리실 수도 있을 것입니다. 그래서 아래 <a href='#figure3'>Figure 3</a>를 통해 설명드리도록 하겠습니다.
 
@@ -75,9 +75,9 @@ Few-shot learning을 간단하게 표현하면 a few data만 보고 학습하는
 
 <a href='#figure3'>Figure 3</a>을 보시면 $S$와 $Q$에 대한 예시가 왼쪽에 나와 있습니다. $S$는 어떤 class인지 아는 상태에서 학습에 참여합니다. 즉, $S$로 supervised learning처럼 model을 학습 시키는 것이죠. 그래서 $S$는 $N$-ways $K$-shots을 따릅니다. 그리고 $Q$는 어떤 class인지 모르는 상태에서 학습된 model에 넣어 나온 결과를 평가지표로써 활용합니다. 
 
-여기서 한가지 중요한 점은, $Q$는 $N$-ways는 따르지만, $K$-shots을 따르진 않습니다. 즉, $S$로 인해 class의 개수는 정해져 있지만 각 class 당 image의 개수는 정해져 있지 않습니다. 꼭 class 당 $K$개의 image를 뽑을 필요가 없다는 것이죠. 보통 query set은 각 class당 15개의 data를 뽑습니다.
+여기서 한가지 중요한 점은, **$Q$는 $N$-ways는 따르지만, $K$-shots을 따르진 않습니다.** 즉, $S$로 인해 *class의 개수는 정해져 있지만* **각 class 당 image의 개수는 정해져 있지 않습니다.** 꼭 class 당 $K$개의 image를 뽑을 필요가 없다는 것이죠. 보통 query set은 각 class당 15개의 data를 뽑습니다.
 
-추가로, 보통 $S$를 seen task, $Q$를 unseen task라고 표현하기도 합니다. 결국 few shot learning을 하는 이유는 unseen task에서 좋은 성능을 내기 위함이기에 $Q$로 update을 진행하는 것입니다. 
+추가로, 보통 $S$를 **`seen task`**, $Q$를 **`unseen task`**라고 표현하기도 합니다. 결국 few shot learning을 하는 이유는 **unseen task에서 좋은 성능을 내기 위함이기에 $Q$로 update을 진행하는 것**입니다. 
 
 #### 1.3 Wrap-up
 
@@ -90,7 +90,7 @@ Few-shot learning에 대해서 정리하자면 다음과 같습니다:
 5. **4.에서 나온 loss로 model 을 update한다.**
 6. **1~5를 epoch만큼 반복한다.**
 
-이렇게 했을 때 매번 class에 대한 labeling이 달라지기 때문에, 각 specific한 class들을 학습하는 것이 아니라 학습하는 방법을 배우는 효과를 보이게 됩니다. 예를 들어, <a href='#figure2'>Figure 2</a>에서는 car를 class 1에 labeling 했지만, 다른 epoch일 때는 class 2가 될수도 있고 class 3이 될 수도 있습니다. 즉, model이 car 자체를 학습하는 것이 아닌 car를 구별할 줄 아는 능력을 키우게 되는 것이죠. 이렇게 됐을 때 아예 새로운 task가 들어와도 어느 정도는 잘 구별할 수 있게 됩니다. Generalization 관점에서 이득이 되는거죠.
+이렇게 했을 때 매번 class에 대한 labeling이 달라지기 때문에, *각 specific한 class들을 학습하는 것이 아니라* **학습하는 방법을 배우는 효과**를 보이게 됩니다. 예를 들어, <a href='#figure2'>Figure 2</a>에서는 car를 class 1에 labeling 했지만, 다른 epoch일 때는 class 2가 될수도 있고 class 3이 될 수도 있습니다. 즉, model이 car 자체를 학습하는 것이 아닌 car를 구별할 줄 아는 능력을 키우게 되는 것이죠. 이렇게 됐을 때 **아예 새로운 task가 들어와도 어느 정도는 잘 구별할 수 있게 됩니다.** Generalization 관점에서 이득이 되는거죠.
 
 여담으로, 요즘 LLM/LMM을 학습시킬 때 대부분 few-shot 또는 zero-shot learning으로 학습시킵니다. (zero-shot learning은 다음에 기회가 될 때 따로 posting하겠습니다.) 사실, LLM/LMM의 장점은 어떤 특정 상황에서만 잘 하는 것이 아닌 다양한 상황에서도 좋은 performance를 내는 것인데, 이럴 때 few-shot 또는 zero-shot learning으로, 즉 상황을 구별하는 법을 학습시키는 것이 합리적입니다. 기회가 된다면 LLM/LMM에 대한 posting을 할 때 좀 더 detail하게 설명하도록 하겠습니다.
 

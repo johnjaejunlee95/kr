@@ -27,23 +27,23 @@ $\star$ 우선 설명하기에 앞서, convex/non-convex가 무엇인지, 전체
 
 ## Why Convex Optimization?
 
-대부분 저희가 실제로 풀어야하는 문제들은 non-convex 형태입니다. 그런데 이런 non-convex한 function를 해결하기 위해서는 더욱 정교한 approximation과 증명이 필요로 합니다. 이렇게 됐을 때, cost도 너무 커질뿐만 아니라 비효율적일 수 있습니다. 그런데 만약 우리가 가정할 수 있는 범위 내에서 해당 function이 <mark style="background: orange">convex</mark> 하다는 것을 가정하고 푼다면 효율적으로 해결할 수 있을 것 입니다. 즉, 만약 임의의 function $f$가 <mark style="background: orange">convex</mark> 하다고 가정한다면 $f$에 대한 local minima가 곧 global minima이기 때문에, local minima만 찾으면 되기 때문에 해결해야하는 task가 비교적 매우 쉬워집니다. 그렇다면 간단한 예시들을 통해서 한번 살펴보도록 하겠습니다. 
+대부분 저희가 실제로 풀어야하는 문제들은 non-convex 형태입니다. 그런데 이런 non-convex한 function를 해결하기 위해서는 더욱 정교한 approximation과 증명이 필요로 합니다. 이렇게 됐을 때, cost도 너무 커질뿐만 아니라 비효율적일 수 있습니다. 그런데 만약 우리가 가정할 수 있는 범위 내에서 해당 function이 **`convex`** 하다는 것을 가정하고 푼다면 효율적으로 해결할 수 있을 것 입니다. 즉, 만약 임의의 function $f$가 convex 하다고 가정한다면 $f$에 대한 **local minima가 곧 global minima이기 때문에**, local minima만 찾으면 되기 때문에 해결해야하는 task가 비교적 매우 쉬워집니다. 그렇다면 간단한 예시들을 통해서 한번 살펴보도록 하겠습니다. 
 
-*아래 **Taxonomy**는 optimization 시 분류하는 기준을 나타냅니다.* 
+아래 Taxonomy는 optimization 시 분류하는 기준을 나타냅니다. 
 
-**$\star$ Taxonomy:**
+$\star$ **`Taxonomy`**:
 
-- <mark style="background-color:rgba(255,25,0,0.4); color:black!important">Zeroth Order</mark>: Only value of Function
-- <mark style="background-color:rgba(255,25,0,0.4); color:black!important">$1^{st}$ Order</mark>: Derviation (GD/ SGD/ mini-batch GD 등)
-- <mark style="background-color:rgba(255,25,0,0.4); color:black!important">$2^{nd}$ Order</mark>: Hessians (Newton Methods 등)
+- **`Zeroth Order`**: Only value of Function
+- **$1^{st}$ Order**: Derviation (GD/ SGD/ mini-batch GD 등)
+- **$2^{nd}$ Order**: Hessians (Newton Methods 등)
 
 <br>
 
 ## Example: Gradient Descent 
 
-Deep Learning field에서 최적의 해를 찾기 위해 제일 기본 method 중 하나가 Gradient Descent(이하, GD)입니다. 사실 요즘은 GD가 아니라 대부분 다른 optimization 기법(e.g., SGD, Adam 등)을 사용하지만, GD에서 대해서 최적화적인 관점에서 어떻게 수렴하는지를 이해하면 나머지 기법들도 순차적으로 이해할 수 있을 것 같습니다. 
+Deep Learning field에서 최적의 해를 찾기 위해 제일 기본 method 중 하나가 **`Gradient Descent`**(이하, GD)입니다. 사실 요즘은 GD가 아니라 대부분 다른 optimization 기법(e.g., SGD, Adam 등)을 사용하지만, GD에서 대해서 최적화적인 관점에서 어떻게 수렴하는지를 이해하면 나머지 기법들도 순차적으로 이해할 수 있을 것 같습니다. 
 
-그렇다면 이제 GD에 대해 optimization이 어떻게 이루어지는지, 그리고 assumption에 따라 어떻게 optimization의 수렴형태가 변화하는지를 살펴보도록 하겠습니다. (여기서의 모든 assumption은 convex를 기준으로 합니다)
+그렇다면 이제 GD에 대해 optimization이 어떻게 이루어지는지, 그리고 assumption에 따라 어떻게 optimization의 수렴형태가 변화하는지를 살펴보도록 하겠습니다. *(여기서의 모든 assumption은 convex를 기준으로 합니다)*
 
 ## Problem Formulation 1 <br>(Assumption: $L$-Lipschitz)
 
@@ -59,9 +59,9 @@ $$x_{k+1} = x_k -\gamma \nabla f(x_k)$$
 
 ​	where $\gamma > 0 $ is the step size, a.k.a learning rate
 
-그렇다면 optimal solution을 찾기 위해 위의 내용을 계속해서 반복할 것입니다.  만약 학습이 발산하지 않고 진행된다고 가정한다면, 좋은 optimization algorithm은 얼마나 빨리 optimal solution을 찾냐의 싸움입니다. 그럼 이걸 어떻게 찾냐?라고 했을 때, 최종 step $T$에 대해서 upper bound 설정을 통해 찾을 수 있습니다. 즉, 학습이 최종적으로 진행됐을 때 
+그렇다면 optimal solution을 찾기 위해 위의 내용을 계속해서 반복할 것입니다.  만약 학습이 발산하지 않고 진행된다고 가정한다면, **좋은 optimization algorithm은 얼마나 빨리 optimal solution을 찾냐의 싸움입니다.** 그럼 이걸 어떻게 찾냐?라고 했을 때, 최종 step $T$에 대해서 upper bound 설정을 통해 찾을 수 있습니다. 즉, 학습이 최종적으로 진행됐을 때 
 
-<mark style="background:skyblue" >Theorem 1:</mark> Let $f$ be convex and $L$-Lipschitz continuous. Then gradient descent with $\gamma = \frac{\mid\mid x_1 - x^\star\mid\mid}{L\sqrt{T}}$  satisfies:
+**`Theorem 1`**: Let $f$ be convex and $L$-Lipschitz continuous. Then gradient descent with $\gamma = \frac{\mid\mid x_1 - x^\star\mid\mid}{L\sqrt{T}}$  satisfies:
 
 $$f \left ( \frac{1}{T} \sum_{k=1}^T x_k  \right) - f(x^{\star}) \leq \frac{|| x_1 - x^\star || L}{\sqrt{T}} \Rightarrow \mathcal{O}(\frac{1}{\sqrt{T}})$$
 
@@ -126,9 +126,9 @@ $$
 
 $$\Rightarrow \frac{1}{T*2\gamma} \left[ || x_1 - x^\star || ^2 - || x_{T+1} - x^\star || ^2 \right] \leq \frac{1}{T*2\gamma} \cdot || x_1 - x^\star || ^2$$
 
- 그리고 나서, *Jensen's Inequality를 활용하여 $f(\frac{1}{T} \sum_{k=1}^Tx_k) \leq \frac{1}{T} \sum_{k=1}^Tf(x_k)$ 로 나타낼 수 있습니다. (이미 $f$ 는 <mark style="background: orange">convex</mark>하다고 가정하였기 때문에)
+ 그리고 나서, Jensen's Inequality를 활용하여 $f(\frac{1}{T} \sum_{k=1}^Tx_k) \leq \frac{1}{T} \sum_{k=1}^Tf(x_k)$ 로 나타낼 수 있습니다. (이미 $f$ 는 convex하다고 가정하였기 때문에)
 
-*Jensen's Inequality: 만약 $f$ 가 <mark style="background: orange">convex</mark> 하면, $f(\mathbb{E}[x])\leq \mathbb{E}[f(x)]$ 을 만족한다.
+**`Jensen's Inequality`**: 만약 $f$ 가 convex 하면, $f(\mathbb{E}[x])\leq \mathbb{E}[f(x)]$ 을 만족한다.
 
 이에 따라서 수식을 전개하면 다음과 같습니다:
 
@@ -154,13 +154,13 @@ f(\frac{1}{T} \sum_{k=1}^Tx_k) - f(x^\star) &\leq \frac{|| x_1 - x^\star|| ^2}{2
 $$
 
 
-이와 같이 전개했을 때 <mark style="background:skyblue" >Theorem </mark> 과 동일하게 나오는 걸 볼 수 있습니다!! 이 말인 즉슨, $T$에 따라 convergence rate이 달라지는데 $f$가 convex 및 $L$-Lipschitz 하다고 가정했을 때, 그 속도는 $\mathcal{O}\left(\frac{1}{\sqrt{T}}\right)$에 수렴한다는 의미입니다!!
+이와 같이 전개했을 때 Theorem  과 동일하게 나오는 걸 볼 수 있습니다!! 이 말인 즉슨, $T$에 따라 convergence rate이 달라지는데 $f$가 convex 및 $L$-Lipschitz 하다고 가정했을 때, **그 속도는 $\mathcal{O}\left(\frac{1}{\sqrt{T}}\right)$에 수렴한다는 의미입니다!!**
 
 ### 번외: Fixed Step Size vs. Adaptive Step Size
 
-다른 textbook, 논문, 블로그 등을 보면 Gradient Descent를 증명할 때 fixed step size $\gamma = \frac{1}{L}$ 로 두고 derive를 하곤 합니다. 사실 이렇게 했을 때 수식적으로도 상당히 깔끔하고 convergence rate도 $\mathcal{O}(\frac{1}{T})$ 로 더 빠릅니다. 다만 이렇게 진행했을 때, constant한 value를 설정해야한다는 점, 그리고 수식전개를 할 때 fixed step size 면 bound RHS에 $\frac{1}{T}$ 의 관한 independent한 term이 생기게 되면서 정말 minimum으로 간다고 장담할 수 없게 될 수 있습니다 . 따라서 제가 전개한 방법은 convergence rate을 포기하더라도 실제 첫 input $x_1$ 과 optimal $x^\star$ 간의 차이와 거기에 iteration 횟수 $T$ 에 대해서 dependent하게 step size를 설정하여 조금 더 adaptive 한 step size를 만드는 것으로 이해하면 될 것 같습니다. 
+다른 textbook, 논문, 블로그 등을 보면 Gradient Descent를 증명할 때 **`fixed step size`** $\gamma = \frac{1}{L}$ 로 두고 derive를 하곤 합니다. 사실 이렇게 했을 때 수식적으로도 상당히 깔끔하고 convergence rate도 $\mathcal{O}(\frac{1}{T})$ 로 더 빠릅니다. 다만 이렇게 진행했을 때, constant한 value를 설정해야한다는 점, 그리고 수식전개를 할 때 fixed step size 면 bound RHS에 $\frac{1}{T}$ 의 관한 independent한 term이 생기게 되면서 정말 minimum으로 간다고 장담할 수 없게 될 수 있습니다 . 따라서 제가 전개한 방법은 *convergence rate을 포기하더라도* 실제 첫 input $x_1$ 과 optimal $x^\star$ 간의 차이와 거기에 iteration 횟수 $T$ 에 대해서 dependent하게 step size를 설정하여 **조금 더 adaptive 한 step size를 만드는 것으로 이해하면 될 것 같습니다.** 
 
-**(Fixed Step Size에 대한 증명은 워낙 많이 나와있어서 생략하겠습니다)**
+*(Fixed Step Size에 대한 증명은 워낙 많이 나와있어서 생략하겠습니다)*
 
 ## 이 후...
 
@@ -174,4 +174,4 @@ $$
 
 <br>
 
-**$\*\$읽어주셔서 매우 감사합니다!! 혹시나 글을 읽으시다가 틀린 부분이 있거나 조언해주실 부분이 있다면 언제든 의견 전달주시면 감사하겠습니다!!**​ :smiley:
+$\*\$읽어주셔서 매우 감사합니다!! 혹시나 글을 읽으시다가 틀린 부분이 있거나 조언해주실 부분이 있다면 언제든 의견 전달주시면 감사하겠습니다!!​ :smiley:

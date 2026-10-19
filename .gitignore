@@ -15,3 +15,5 @@ beautiful-jekyll-theme-*.gem
 # bundler local artifacts
 .bundle/
 vendor/bundle/
+
+*.ipynb

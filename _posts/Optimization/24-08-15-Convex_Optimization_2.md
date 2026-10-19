@@ -25,9 +25,9 @@ sidebar:
 
 ### $\star$ Recap [(이전 Post)](https://johnjaejunlee95.github.io/kr/Optimization_1/)
 
-이전 post에서 어떤 function이 <mark style="background: orange">convex</mark> + $L$-lipschitz이라고 가정했을 때 다음과 같은 Theorem이 나왔습니다:
+이전 post에서 어떤 function이 **`convex`** + $L$-lipschitz이라고 가정했을 때 다음과 같은 Theorem이 나왔습니다:
 
-<mark style="background:skyblue" >Theorem</mark> Let $f$ be convex and $L$-Lipschitz continuous. Then gradient descent with $\gamma = \frac{\mid\mid x\_1 - x^\star\mid\mid}{L\sqrt{T}}$  satisfies:
+**`Theorem`** Let $f$ be convex and $L$-Lipschitz continuous. Then gradient descent with $\gamma = \frac{\mid\mid x\_1 - x^\star\mid\mid}{L\sqrt{T}}$  satisfies:
 
 $$f \left ( \frac{1}{T} \sum_{k=1}^T x_k  \right) - f(x^{\star}) \leq \frac{\mid\mid x_1 - x^\star \mid\mid L}{\sqrt{T}} \Rightarrow \mathcal{O}(\frac{1}{\sqrt{T}})$$
 
@@ -37,13 +37,13 @@ $$f \left ( \frac{1}{T} \sum_{k=1}^T x_k  \right) - f(x^{\star}) \leq \frac{\mid
 
 ### 들어가기에 앞서...
 
-최적화 문제를 다룰 때 assumption/constraint를 다양하게 적용할 수 있습니다. (앞으로는 모든 가정/제한을 거는 상황에 대해서는 ***assumption***으로 표현하도록 하겠습니다.) Assumption이 강하면 강할수록 이를 만족하는 함수들이 적어지겠지만 convergence 속도는 빨라집니다. 따라서 이런 제약 조건들을 적절하게 배치를 하면 "왜 잘 동작하는지"에 대해 학습 이론(Learning Theory) 관점에서 확인할 수 있습니다. 그렇게 첫번째로 살펴보았던 assumption이 $L$-Lipschitz였고 이번에는 $\beta$-Smoothness 조건에서 어떻게 gradient descent가 수렴하는지 살펴보겠습니다!!
+최적화 문제를 다룰 때 assumption/constraint를 다양하게 적용할 수 있습니다. (앞으로는 모든 가정/제한을 거는 상황에 대해서는 **`assumption`**으로 표현하도록 하겠습니다.) **Assumption이 강하면 강할수록 이를 만족하는 함수들이 적어지겠지만 convergence 속도는 빨라집니다.** 따라서 이런 제약 조건들을 적절하게 배치를 하면 "왜 잘 동작하는지"에 대해 **`학습 이론(Learning Theory)`** 관점에서 확인할 수 있습니다. 그렇게 첫번째로 살펴보았던 assumption이 $L$-Lipschitz였고 이번에는 $\beta$-Smoothness 조건에서 어떻게 gradient descent가 수렴하는지 살펴보겠습니다!!
 
 ## Problem Formulation 2 <br> (Assumption: $\beta$ -Smooth)
 
 기본적으로 $\beta$-Smoothness 의 정의는 다음과 같습니다:
 
-<mark style="background:lightgreen" >Definition</mark> A continuously differentiable function $f$ is $\beta$-smooth if the gradient $\nabla f$ is $\beta$-Lipschitz:
+**`Definition`** A continuously differentiable function $f$ is $\beta$-smooth if the gradient $\nabla f$ is $\beta$-Lipschitz:
 
 
 $$
@@ -57,7 +57,7 @@ $$
 
 다시 본론으로 돌아와서 임의의 function $f$이 $\beta$-smooth일 때 gradient descent가 어떻게 converge 하는지 확인해보겠습니다!!
 
-<mark style="background:skyblue" >Theorem 2:</mark> Let $f$ be convex and $\beta$-smooth on $\mathbb{R}^n$ \. Then, gradient descent with $\gamma = \frac{1}{\beta}$ satisfies
+**`Theorem 2`**: Let $f$ be convex and $\beta$-smooth on $\mathbb{R}^n$ \. Then, gradient descent with $\gamma = \frac{1}{\beta}$ satisfies
 
 
 $$
@@ -77,7 +77,7 @@ f(y)  \leq f(x) + \left< \nabla f(x) , y-x\right> + \frac{\beta}{2} || y - x ||^
 $$
 
 
-이 수식은 function $f$가 twice-differentiable하다는 assumption이 이미 있기 때문에, 이를 Talyor Expansion의 개념을 활용해서 전개를 할 수 있습니다. (이는 main point는 아니고 definition으로써 활용을 하는 것이므로 proof는 [링크](https://angms.science/doc/CVX/CVX_betasmoothsandwich.pdf)로 남겨두겠습니다!!)
+이 수식은 function $f$가 twice-differentiable하다는 assumption이 이미 있기 때문에, 이를 **`Talyor Expansion`**의 개념을 활용해서 전개를 할 수 있습니다. (이는 main point는 아니고 definition으로써 활용을 하는 것이므로 proof는 [링크](https://angms.science/doc/CVX/CVX_betasmoothsandwich.pdf)로 남겨두겠습니다!!)
 
 그러면 이제 진짜로 $\beta$-Smoothness일 때의 gradient descent의 convergence에 대해 proof를 진행해보겠습니다. 전개 방향성 자체는 $L$-Lipschitz일때와 비슷합니다. 다만 추가로 활용할 수 있는 definition이 늘어났다고 보시면 됩니다. 우선은 $\beta$-Smooth의 성질에 의한 gradient descent 식을 다음과 같이 전개를 할 수 있습니다.
 
@@ -97,9 +97,9 @@ $$
 
 또한 $L$-Lipschitz 일때의 proof처럼 $f(x_t) - f(x^\star)$ 의 bound를 $f$의 convexity를 활용하면 다음과 같이 전개할 수 있습니다: $f(x_t) - f(x^\star) \leq \left< \nabla f(x_t) , x_t - x^\star \right>$
 
-여기서 우리가 활용할 수 있는 term은 위의 proof를 생각했을 때 $\nabla f(x_t)$ 입니다.  즉, $\nabla f(x_t)$의 제곱형태인 $\mid\mid \nabla  f(x_{t})\mid\mid^2 $ 와 관련된 bound가 이미 나와 있으므로 이를 활용하면 조금 더 원활히 식을 전개할 수 있습니다.  이는 **Cauchy-Schwarz Inequality** 성질을 활용해서 진행할 수 있습니다. 
+여기서 우리가 활용할 수 있는 term은 위의 proof를 생각했을 때 $\nabla f(x_t)$ 입니다.  즉, $\nabla f(x_t)$의 제곱형태인 $\mid\mid \nabla  f(x_{t})\mid\mid^2 $ 와 관련된 bound가 이미 나와 있으므로 이를 활용하면 조금 더 원활히 식을 전개할 수 있습니다.  이는 **`Cauchy-Schwarz Inequality`** 성질을 활용해서 진행할 수 있습니다. 
 
- ($\star$ **Cauchy-Schwarz Inequality**: $\left< a,b \right> \leq \mid\mid a \mid\mid \cdot \mid\mid b \mid\mid $)
+ ($\star$ Cauchy-Schwarz Inequality: $\left< a,b \right> \leq \mid\mid a \mid\mid \cdot \mid\mid b \mid\mid $)
 
 
 $$
@@ -221,7 +221,7 @@ $$
 
 위에서 분자를 $T-3 \Rightarrow T-1$ 바꿔준 이유는, 결국 우리가 summation 을 했을 때 $1$부터 $T-1$ step까지 확인을 했기 때문에 꼴을 맞춰주는게 bound를 설정하기 편하기 때문입니다. 
 
-이제 찐막으로 각 term들에 대해서 역수를 취해주면 끝납니다!! **(inequality 방향 바뀜)**
+이제 찐막으로 각 term들에 대해서 역수를 취해주면 끝납니다!! *(inequality 방향 바뀜)*
 
 
 $$
@@ -241,4 +241,4 @@ Convex 관련한 증명은 여기까지 하겠습니다. (대부분 비슷하게
 
 <br>
 
-**$\*\$읽어주셔서 매우 감사합니다!! 혹시나 글을 읽으시다가 틀린 부분이 있거나 조언해주실 부분이 있다면 언제든 의견 전달주시면 감사하겠습니다!!** :smiley:
+$\*\$읽어주셔서 매우 감사합니다!! 혹시나 글을 읽으시다가 틀린 부분이 있거나 조언해주실 부분이 있다면 언제든 의견 전달주시면 감사하겠습니다!! :smiley:

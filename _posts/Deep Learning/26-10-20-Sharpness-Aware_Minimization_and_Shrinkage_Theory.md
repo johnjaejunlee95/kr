@@ -20,7 +20,7 @@ sidebar:
 
 ---
 
-**<mark>TL;DR: Sharpness-Aware Minimization (SAM)에 대한 내용과 이를 Shinkage Theory와 엮어서 설명해보겠습니다.</mark>**
+**TL;DR:** Sharpness-Aware Minimization (SAM)에 대한 내용과 이를 Shinkage Theory간에 연결성에 대해 설명해보겠습니다.
 
 
 ## About Generalization & Robustness in Deep Learning

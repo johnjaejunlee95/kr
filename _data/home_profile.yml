@@ -29,6 +29,9 @@ links:
     url: "https://johnjaejunlee95.github.io/"
 
 news:
+  - date: "2026.12"
+    text: '🎉 Successfully defended my Ph.D. dissertation at UNIST: "<em>Rethinking Multimodal Learning Across Heterogeneous Spaces and Their Application</em>" 🎉'
+    link: ""
   - date: "2026.10"
     text: "Selected as 🔥NeurIPS 2026 Main (Top) Reviewer🔥"
     link: ""

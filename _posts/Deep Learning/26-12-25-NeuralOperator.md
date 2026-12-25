@@ -123,7 +123,7 @@ $$
 따라서 실제로는 각 function이 domain 위의 finite한 grid(또는 mesh)에서 평가된 point evaluations 형태로 주어집니다.
 
 - input function $a_j$의 관측: $D_j = \{x_1, \ldots, x_n\} \subset D$ 위에서의 값 $\{a_j(x_k)\}_{k=1}^{n}$
-- output function $u_j$의 관측: $D'_j = \{y_1, \ldots, y_m\} \subset D'$ 위에서의 값 $\{u_j(y_k)\}_{k=1}^{m}$
+- output function $u_j$의 관측: $D^\prime_j = \{y_1, \ldots, y_m\} \subset D^\prime$ 위에서의 값 $\{u_j(y_k)\}_{k=1}^{m}$
 
 중요한 점은 **이 discretization이 모든 sample에서 항상 같을 필요도 없고, training과 inference 시점의 resolution이 같을 필요도 없다**는 것입니다.
 즉, Neural Operator는 수식상 function space $\mathcal{A} \to \mathcal{U}$ 위에서 정의되므로, 특정 grid 크기 $n$에 묶이지 않고 동일한 parameter $\theta$로 다양한 resolution의 입력을 일관되게 처리할 수 있어야 합니다(**`Discretization-Invariance`**).

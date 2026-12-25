@@ -17,3 +17,5 @@ beautiful-jekyll-theme-*.gem
 vendor/bundle/
 
 *.ipynb
+!images/26-12-25/*.ipynb
+_posts/blog_emphasis_style_guide.md

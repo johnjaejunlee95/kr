@@ -37,7 +37,7 @@ sidebar:
 그렇다면 과연 science분야에서 2020년부터 대두되기 시작한 Neural Operator가 뭔지, 동작 방식이 무엇인지 등에 대해서 살펴보도록 하겠습니다.
 
 
-## Caveat of Conventional Deep Learning
+## The Blind Spot of Conventional Deep Learning
 
 Neural Operator의 개념을 보기 이전에 deep learning의 동작 원리에 대해서 간단히 살펴봐야 합니다. 
 제가 이전 post에서도 몇번 언급했듯이 deep learning model은 결국 black-box형태의 non-linear function으로 이해할 수 있습니다. 

@@ -269,7 +269,7 @@ $$
 - **`Iterative Kernel Integral Layers`** ($\mathcal{L}_1, \ldots, \mathcal{L}_T$): latent function $v_0 \mapsto v_1 \mapsto \cdots \mapsto v_T$를 순차적으로 업데이트하는 핵심 block (기존 deep learning에서 backbone의 block별 latent representation 업데이트와 유사)
 - **`Projection`** ($\mathcal{Q}$): 마지막 layer를 통과한 $v_T(x) \in \mathbb{R}^{d_v}$를 다시 원래 원하는 출력 차원 $u(x) \in \mathbb{R}^{d_u}$로 pointwise하게 내려 주는 local transformation (기존 deep learning의 output head / final linear projection과 유사)
 
-여기서 가장 중요한 부분은 당연히 Iterative Kernel Integral Layer ($\mathcal{L}_t$) 부분입니다.
+여기서 가장 중요한 부분은 당연히 Iterative Kernel Integral Layer ( $\mathcal{L}_{t}$ ) 부분입니다.
 기존 MLP에서 하나의 layer가 $v_{t+1} = \sigma(W v_t + b)$ 형태로 정의된다면, 여기서는 이를 function space로 그대로 확장해 다음과 같이 정의합니다.
 
 $$

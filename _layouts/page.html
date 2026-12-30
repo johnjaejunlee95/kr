@@ -16,9 +16,7 @@ layout: base
       </div>
       {% endif %}
 
-      <img
-        src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fjohnjaejunlee95.github.io%2F&label=Visitors&icon=github&color=%23ffd966&message=&style=for-the-badge&tz=UTC"
-        style="margin-bottom: 20px;">
+      {% include home/visitor_badge.html %}
 
       <div class="post-content">
         {{ content }}

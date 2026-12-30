@@ -1,0 +1,21 @@
+{% if site.goatcounter and site.goatcounter.code and site.goatcounter.code != "" %}
+<!-- GoatCounter Analytics -->
+<script>
+  (function () {
+    if (location.hash === '#toggle-goatcounter') {
+      if (localStorage.getItem('skipgc') === 't') {
+        localStorage.removeItem('skipgc');
+        alert('GoatCounter tracking is now ENABLED in this browser.');
+      } else {
+        localStorage.setItem('skipgc', 't');
+        alert('GoatCounter tracking is now DISABLED in this browser.');
+      }
+    }
+    if (localStorage.getItem('skipgc') === 't') {
+      window.goatcounter = { no_onload: true };
+    }
+  })();
+</script>
+<script data-goatcounter="https://{{ site.goatcounter.code }}.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+{% endif %}

@@ -1259,3 +1259,39 @@ pre {
 #fixed-toc-widget::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* --- GoatCounter Visitor Badge --- */
+.home-visitor-badge {
+  margin-bottom: 1rem;
+}
+
+.gc-visitor-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  user-select: none;
+}
+
+.gc-visitor-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #555;
+  color: #fff;
+  padding: 0.45rem 0.65rem;
+  font-weight: 500;
+}
+
+.gc-visitor-count {
+  background-color: #ffd966;
+  color: #333;
+  padding: 0.45rem 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}

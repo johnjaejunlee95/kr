@@ -195,7 +195,7 @@ google_site_verification: "GK3aeQFcmAR8D_ez5zbm0P8bfnIssKL1kF-jSvJNoL0"
 # 2) In GoatCounter Settings, enable "Allow adding visitor counts on your website"
 # 3) Fill your GoatCounter site code below (e.g., "johnjaejunlee95" for https://johnjaejunlee95.goatcounter.com)
 goatcounter:
-  code: ""
+  code: "johnjaejunlee95"
   initial_offset: 2238
 
 # Google Tag Manager ID

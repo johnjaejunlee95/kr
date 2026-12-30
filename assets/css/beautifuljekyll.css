@@ -1262,36 +1262,55 @@ pre {
 
 /* --- GoatCounter Visitor Badge --- */
 .home-visitor-badge {
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .gc-visitor-badge {
   display: inline-flex;
   align-items: center;
-  border-radius: 4px;
-  overflow: hidden;
-  font-family: Verdana, Geneva, "DejaVu Sans", sans-serif;
-  font-size: 0.72rem;
+  gap: 0.45rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #dbe4f0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Segoe UI", Roboto, sans-serif;
   line-height: 1;
-  letter-spacing: 0.06em;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   user-select: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.gc-visitor-badge:hover {
+  border-color: #b9cbe4;
+  box-shadow: 0 4px 12px rgba(61, 120, 216, 0.12);
+  transform: translateY(-1px);
+}
+
+.gc-visitor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+  flex-shrink: 0;
 }
 
 .gc-visitor-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background-color: #555;
-  color: #fff;
-  padding: 0.45rem 0.65rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.01em;
+}
+
+.gc-visitor-sep {
+  width: 1px;
+  height: 11px;
+  background-color: #e2e8f0;
 }
 
 .gc-visitor-count {
-  background-color: #ffd966;
-  color: #333;
-  padding: 0.45rem 0.7rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  color: #1e293b;
+  font-variant-numeric: tabular-nums;
 }

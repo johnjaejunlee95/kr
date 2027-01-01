@@ -7,9 +7,15 @@
         data-gc-code="{{ gc_code }}"
         data-gc-offset="{{ gc_offset }}">
     <span class="gc-visitor-dot" aria-hidden="true"></span>
-    <span class="gc-visitor-label">Visitors</span>
+    <span class="gc-visitor-item">
+      <span class="gc-visitor-label">Today</span>
+      <span class="gc-visitor-count gc-visitor-today" data-gc-today>-</span>
+    </span>
     <span class="gc-visitor-sep" aria-hidden="true"></span>
-    <span class="gc-visitor-count" data-gc-count>{{ gc_offset }}</span>
+    <span class="gc-visitor-item">
+      <span class="gc-visitor-label">Total</span>
+      <span class="gc-visitor-count" data-gc-total>{{ gc_offset }}</span>
+    </span>
   </span>
 </div>
 
@@ -22,11 +28,26 @@
       return Number(n).toLocaleString('en-US');
     }
 
-    function updateBadges(total) {
-      var els = document.querySelectorAll('[data-gc-count]');
+    function parseCount(data) {
+      var raw = (data && data.count != null) ? String(data.count) : '0';
+      var val = parseInt(raw.replace(/\D/g, ''), 10);
+      return isNaN(val) ? 0 : val;
+    }
+
+    function setAll(selector, text) {
+      var els = document.querySelectorAll(selector);
       for (var i = 0; i < els.length; i++) {
-        els[i].textContent = formatNumber(total);
+        els[i].textContent = text;
       }
+    }
+
+    function fetchCount(url) {
+      return fetch(url)
+        .then(function (res) {
+          if (res.status === 404) return 0;
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json().then(parseCount);
+        });
     }
 
     function initVisitorBadge() {
@@ -37,24 +58,29 @@
       var offset = parseInt(badge.getAttribute('data-gc-offset') || '0', 10);
       if (isNaN(offset)) offset = 0;
 
-      updateBadges(offset);
-      if (!code) return;
+      setAll('[data-gc-total]', formatNumber(offset));
+      if (!code) {
+        setAll('[data-gc-today]', '0');
+        return;
+      }
 
-      var endpoint = 'https://' + encodeURIComponent(code) + '.goatcounter.com/counter/TOTAL.json';
-      fetch(endpoint)
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          var raw = (data && data.count != null) ? String(data.count) : '0';
-          var gcCount = parseInt(raw.replace(/\D/g, ''), 10);
-          if (isNaN(gcCount)) gcCount = 0;
-          updateBadges(offset + gcCount);
+      var base = 'https://' + encodeURIComponent(code) + '.goatcounter.com/counter/TOTAL.json';
+      var todayUTC = new Date().toISOString().slice(0, 10);
+
+      fetchCount(base)
+        .then(function (totalCount) {
+          setAll('[data-gc-total]', formatNumber(offset + totalCount));
         })
         .catch(function () {
-          // Keep baseline offset if GoatCounter has no recorded visits yet or is unreachable
-          updateBadges(offset);
+          setAll('[data-gc-total]', formatNumber(offset));
+        });
+
+      fetchCount(base + '?start=' + encodeURIComponent(todayUTC))
+        .then(function (todayCount) {
+          setAll('[data-gc-today]', formatNumber(todayCount));
+        })
+        .catch(function () {
+          setAll('[data-gc-today]', '0');
         });
     }
 
